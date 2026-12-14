@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>外语片与美剧中文字幕查找与修复指南 — 豆瓣/IMDb 一键查字幕 · 压缩包在线预览</title>
+		<meta
+			name="description"
+			content="整理外语电影、美剧与纪录片中文字幕的高效查找与修复工作流：使用零权限油猴脚本在豆瓣/IMDb/TMDB 一键直达精准字幕，免登录在线预览压缩包内容，并通过纯浏览器本地工具秒修 GBK 乱码、时间轴漂移与双语合并。"
+		/>
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href="https://kirinse.github.io/lwltv-subtitle-lookup/" />
+		<link
+			rel="alternate"
+			hreflang="zh-CN"
+			href="https://kirinse.github.io/lwltv-subtitle-lookup/"
+		/>
+		<link
+			rel="alternate"
+			hreflang="zh-Hant"
+			href="https://kirinse.github.io/lwltv-subtitle-lookup/zh-hant/"
+		/>
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href="https://kirinse.github.io/lwltv-subtitle-lookup/"
+		/>
+		<meta property="og:type" content="article" />
+		<meta property="og:locale" content="zh_CN" />
+		<meta
+			property="og:title"
+			content="外语片与美剧中文字幕查找与修复指南 — 豆瓣/IMDb 一键查字幕 · 压缩包在线预览"
+		/>
+		<meta
+			property="og:description"
+			content="从豆瓣/IMDb/TMDB 一键查中英双语字幕、在线预览压缩包清单，到纯浏览器本地修复字幕乱码与时间轴偏移的完整效率指南。"
+		/>
+		<meta property="og:url" content="https://kirinse.github.io/lwltv-subtitle-lookup/" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"headline": "外语片与美剧中文字幕查找与修复指南 — 豆瓣/IMDb 一键查字幕 · 压缩包在线预览",
+				"description": "使用零权限开源油猴脚本与在线工具解决译名偏差、盲下压缩包、编码乱码与帧率漂移问题。",
+				"inLanguage": "zh-CN",
+				"url": "https://kirinse.github.io/lwltv-subtitle-lookup/",
+				"author": {
+					"@type": "Organization",
+					"name": "lwlTV"
+				},
+				"datePublished": "2026-12-14",
+				"dateModified": "2026-12-14"
+			}
+		</script>
+		<style>
+			:root {
+				color-scheme: light dark;
+				--bg: #ffffff;
+				--fg: #111827;
+				--muted: #4b5563;
+				--border: #e5e7eb;
+				--card: #f9fafb;
+				--accent: #2563eb;
+				--code-bg: #f3f4f6;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: #0b0f17;
+					--fg: #f3f4f6;
+					--muted: #9ca3af;
+					--border: #1f2937;
+					--card: #111827;
+					--accent: #60a5fa;
+					--code-bg: #1f2937;
+				}
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				font-family:
+					-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
+				background: var(--bg);
+				color: var(--fg);
+				line-height: 1.75;
+			}
+			.wrap {
+				max-width: 780px;
+				margin: 0 auto;
+				padding: 2.5rem 1.25rem 4rem;
+			}
+			header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 1rem;
+				padding-bottom: 1rem;
+				border-bottom: 1px solid var(--border);
+				margin-bottom: 2rem;
+				font-size: 0.92rem;
+			}
+			.nav-links {
+				display: flex;
+				gap: 1rem;
+				flex-wrap: wrap;
+			}
+			a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+			a:hover {
+				text-decoration: underline;
+			}
+			h1 {
+				font-size: clamp(1.6rem, 3vw, 2.1rem);
+				line-height: 1.3;
+				margin: 0 0 0.75rem;
+			}
+			h2 {
+				font-size: 1.3rem;
+				margin: 2.2rem 0 0.75rem;
+				padding-top: 0.5rem;
+				border-top: 1px solid var(--border);
+			}
+			.lead {
+				color: var(--muted);
+				font-size: 1.05rem;
+				margin-bottom: 1.75rem;
+			}
+			.card {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				padding: 1rem 1.25rem;
+				margin: 1.25rem 0;
+			}
+			code {
+				font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+				background: var(--code-bg);
+				padding: 0.15em 0.4em;
+				border-radius: 4px;
+				font-size: 0.9em;
+			}
+			ul,
+			ol {
+				padding-left: 1.35rem;
+			}
+			li {
+				margin: 0.45rem 0;
+			}
+			footer {
+				margin-top: 3rem;
+				padding-top: 1.25rem;
+				border-top: 1px solid var(--border);
+				color: var(--muted);
+				font-size: 0.9rem;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<header>
+				<strong>lwlTV 字幕工具指南</strong>
+				<nav class="nav-links" aria-label="语言与站外导航">
+					<a href="./zh-hant/">繁體中文版</a>
+					<a href="https://github.com/kirinse/lwltv-subtitle-lookup">GitHub 开源</a>
+					<a href="https://greasyfork.org/zh-CN/scripts/610815">Greasy Fork 安装</a>
+				</nav>
+			</header>
+
+			<main>
+				<article>
+					<h1>外语片与美剧中文字幕查找与修复指南</h1>
+					<p class="lead">
+						逛豆瓣、IMDb 或 TMDB
+						查到想看的电影和剧集后，配外挂中文字幕往往比找片源还花时间。本文整理一套零软件安装、免登录验证、兼顾精准匹配与本地修复的实战工作流。
+					</p>
+
+					<h2>一、找中文字幕最常踩的三个坑</h2>
+					<ol>
+						<li>
+							<strong>中英文译名偏差搜不到</strong
+							>：同一部外语片在豆瓣、港台与英文原名往往差异很大，只搜中文片名经常漏掉已有双语字幕。
+						</li>
+						<li>
+							<strong>盲下压缩包版本不对轴</strong
+							>：很多老牌字幕站必须注册登录或关闭多层弹窗才能下载，解压后才发现时间轴只适配
+							WEB-DL，放在 BluRay 版上越看越漂。
+						</li>
+						<li>
+							<strong>下回来的老字幕乱码或错轴</strong>：早期字幕文件常采用 GBK / Big5 编码，导入
+							Infuse、Emby、Plex 或 macOS 播放器直接变乱码；帧率从 23.976fps 变为 25fps
+							时靠单纯整体平移也救不回来。
+						</li>
+					</ol>
+
+					<h2>二、豆瓣 / IMDb / TMDB 一键精确查字幕（开源脚本）</h2>
+					<p>
+						为了省去复制英文名或 <code>tt</code> 编号切换站点的步骤，可以直接安装零权限 MIT
+						开源油猴脚本 <strong>lwlTV Subtitle Lookup</strong>：
+					</p>
+					<div class="card">
+						<ul>
+							<li>
+								<strong>Greasy Fork 一键安装</strong>：<a
+									href="https://greasyfork.org/zh-CN/scripts/610815"
+									>lwlTV 一键查中文字幕（豆瓣 / IMDb / TMDB / 烂番茄）</a
+								>
+							</li>
+							<li>
+								<strong>GitHub 开源仓库</strong>：<a
+									href="https://github.com/kirinse/lwltv-subtitle-lookup"
+									>kirinse/lwltv-subtitle-lookup</a
+								>（含单元测试，<code>@grant none</code> 零权限、不读取 Cookie、不发后台请求）
+							</li>
+						</ul>
+					</div>
+					<p>
+						脚本会自动规范化提取豆瓣数字 ID、IMDb <code>tt</code> 编号与 TMDB
+						条目链接，在条目标题旁注入一枚直达按钮，直接命中精确作品条目；如果浏览器语言设置为繁体中文（<code
+							>zh-TW</code
+						>
+						/ <code>zh-HK</code>），会自动跳转繁体域。
+					</p>
+
+					<h2>三、下载前先「在线预览压缩包内容」</h2>
+					<p>
+						跳转前往 <a href="https://www.lwltv.com">lwlTV 纯净中文字幕网</a>（繁体界面可使用
+						<a href="https://big5.lwltv.com">big5.lwltv.com</a>）后，有三个非常省心的细节：
+					</p>
+					<ul>
+						<li>
+							<strong>免登录、无弹窗下载</strong>：支持按中文名、英文原名、IMDb ID
+							与具体压制组片源文件名精确检索 SRT / ASS 中英双语字幕。
+						</li>
+						<li>
+							<strong>压缩包在线预览</strong>：在点击下载前，直接在网页内展开 ZIP / RAR / 7Z
+							压缩包查看内部字幕文件列表和正文片段，先确认版本号和翻译质量再下载，告别盲下踩坑。
+						</li>
+						<li>
+							<strong>完整保留字幕组署名</strong>：收录影视按季按集整理，方便为家用 NAS
+							媒体库快速补全整季双语字幕。
+						</li>
+					</ul>
+
+					<h2>四、纯浏览器本地秒修乱码、错轴与双语合并</h2>
+					<p>
+						如果偶尔遇到老片字幕编码不兼容或帧率有微弱漂移，无需安装 Aegisub 或 Subtitle
+						Edit，可以直接打开纯浏览器端处理、<strong>文件完全不上传服务器</strong>的
+						<a href="https://srtpad.com/zh-CN">SrtPad 在线字幕工具箱</a>：
+					</p>
+					<ul>
+						<li>
+							<a href="https://srtpad.com/zh-CN/encoding">字幕编码检测与乱码修复</a>：自动探测 GBK /
+							GB18030 / Big5 / Shift-JIS / UTF-16，实时预览并一键导出标准 UTF-8。
+						</li>
+						<li>
+							<a href="https://srtpad.com/zh-CN/sync">时间轴平移与两点线性对轴</a
+							>：指定片头与片尾两句对白的准确时间点，一次性自动拉齐因 23.976fps 与 25fps
+							差异导致的时间轴漂移。
+						</li>
+						<li>
+							<a href="https://srtpad.com/zh-CN/merge">中英双语字幕合并</a
+							>：将两份单语字幕按时间轴自动配对合成为一份双语 SRT 或 ASS。
+						</li>
+						<li>
+							<a href="https://srtpad.com/zh-CN/zh-convert">简繁与台湾/大陆用词转换</a>：基于 OpenCC
+							与地域用词词库一键整理常用字幕用语。
+						</li>
+					</ul>
+				</article>
+			</main>
+
+			<footer>
+				<p>
+					开源脚本以 MIT 协议发布于
+					<a href="https://github.com/kirinse/lwltv-subtitle-lookup">GitHub</a> · 相关工具：<a
+						href="https://www.lwltv.com"
+						>lwlTV 简体</a
+					>｜<a href="https://big5.lwltv.com">lwlTV 繁體</a>｜<a href="https://srtpad.com/zh-CN"
+						>SrtPad</a
+					>
+				</p>
+			</footer>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>看美劇與冷門電影找不到繁體字幕？免費壓縮檔線上預覽 + IMDb/豆瓣一鍵查字幕腳本教學</title>
+		<meta
+			name="description"
+			content="整理歐美影集、電影與紀錄片繁體中文字幕的高效搜尋與修復流程：使用零權限油猴腳本在 IMDb / TMDB / 豆瓣一鍵查繁中雙語字幕，免登入線上預覽壓縮檔內容，並透過純瀏覽器本機工具修復 Big5 亂碼、時間軸偏移與簡轉繁台灣慣用詞。"
+		/>
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href="https://kirinse.github.io/lwltv-subtitle-lookup/zh-hant/" />
+		<link
+			rel="alternate"
+			hreflang="zh-CN"
+			href="https://kirinse.github.io/lwltv-subtitle-lookup/"
+		/>
+		<link
+			rel="alternate"
+			hreflang="zh-Hant"
+			href="https://kirinse.github.io/lwltv-subtitle-lookup/zh-hant/"
+		/>
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href="https://kirinse.github.io/lwltv-subtitle-lookup/"
+		/>
+		<meta property="og:type" content="article" />
+		<meta property="og:locale" content="zh_TW" />
+		<meta
+			property="og:title"
+			content="看美劇與冷門電影找不到繁體字幕？免費壓縮檔線上預覽 + IMDb/豆瓣一鍵查字幕腳本教學"
+		/>
+		<meta
+			property="og:description"
+			content="免登入線上預覽壓縮檔、一鍵帶入 IMDb/TMDB ID 精確搜尋繁體中文字幕，並支援純瀏覽器本機修軸與台灣慣用詞轉換。"
+		/>
+		<meta property="og:url" content="https://kirinse.github.io/lwltv-subtitle-lookup/zh-hant/" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"headline": "看美劇與冷門電影找不到繁體字幕？免費壓縮檔線上預覽 + IMDb/豆瓣一鍵查字幕腳本教學",
+				"description": "使用零權限開源油猴腳本與純瀏覽器工具快速取得繁體中文字幕並解決編碼亂碼與時間軸漂移問題。",
+				"inLanguage": "zh-Hant",
+				"url": "https://kirinse.github.io/lwltv-subtitle-lookup/zh-hant/",
+				"author": {
+					"@type": "Organization",
+					"name": "lwlTV"
+				},
+				"datePublished": "2026-12-14",
+				"dateModified": "2026-12-14"
+			}
+		</script>
+		<style>
+			:root {
+				color-scheme: light dark;
+				--bg: #ffffff;
+				--fg: #111827;
+				--muted: #4b5563;
+				--border: #e5e7eb;
+				--card: #f9fafb;
+				--accent: #2563eb;
+				--code-bg: #f3f4f6;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: #0b0f17;
+					--fg: #f3f4f6;
+					--muted: #9ca3af;
+					--border: #1f2937;
+					--card: #111827;
+					--accent: #60a5fa;
+					--code-bg: #1f2937;
+				}
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				font-family:
+					-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', sans-serif;
+				background: var(--bg);
+				color: var(--fg);
+				line-height: 1.75;
+			}
+			.wrap {
+				max-width: 780px;
+				margin: 0 auto;
+				padding: 2.5rem 1.25rem 4rem;
+			}
+			header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 1rem;
+				padding-bottom: 1rem;
+				border-bottom: 1px solid var(--border);
+				margin-bottom: 2rem;
+				font-size: 0.92rem;
+			}
+			.nav-links {
+				display: flex;
+				gap: 1rem;
+				flex-wrap: wrap;
+			}
+			a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+			a:hover {
+				text-decoration: underline;
+			}
+			h1 {
+				font-size: clamp(1.6rem, 3vw, 2.1rem);
+				line-height: 1.3;
+				margin: 0 0 0.75rem;
+			}
+			h2 {
+				font-size: 1.3rem;
+				margin: 2.2rem 0 0.75rem;
+				padding-top: 0.5rem;
+				border-top: 1px solid var(--border);
+			}
+			.lead {
+				color: var(--muted);
+				font-size: 1.05rem;
+				margin-bottom: 1.75rem;
+			}
+			.card {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				padding: 1rem 1.25rem;
+				margin: 1.25rem 0;
+			}
+			code {
+				font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+				background: var(--code-bg);
+				padding: 0.15em 0.4em;
+				border-radius: 4px;
+				font-size: 0.9em;
+			}
+			ul,
+			ol {
+				padding-left: 1.35rem;
+			}
+			li {
+				margin: 0.45rem 0;
+			}
+			footer {
+				margin-top: 3rem;
+				padding-top: 1.25rem;
+				border-top: 1px solid var(--border);
+				color: var(--muted);
+				font-size: 0.9rem;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<header>
+				<strong>lwlTV 繁體字幕工具指南</strong>
+				<nav class="nav-links" aria-label="語言與站外導覽">
+					<a href="../">简体中文版</a>
+					<a href="https://github.com/kirinse/lwltv-subtitle-lookup">GitHub 開源</a>
+					<a href="https://greasyfork.org/zh-TW/scripts/610815">Greasy Fork 安裝</a>
+				</nav>
+			</header>
+
+			<main>
+				<article>
+					<h1>看美劇與冷門電影找不到繁體字幕？壓縮檔線上預覽 + 一鍵查字幕工作流</h1>
+					<p class="lead">
+						平常在 IMDb、TMDB
+						或豆瓣找想看的歐美影集與電影時，要找外掛繁體中文字幕常遇到老站必須先登入、彈窗多、或壓縮檔解開才發現片源版本對不上的困擾。這份指南整理了一套免裝複雜軟體、支援線上先驗貨的字幕查找與修復流程。
+					</p>
+
+					<h2>一、為什麼找繁體字幕容易踩雷？</h2>
+					<ol>
+						<li>
+							<strong>各地譯名不同導致搜不到</strong
+							>：同一部電影台灣、香港與中國大陸譯名往往完全不同，只輸入中文片名很容易漏掉現成雙語字幕。
+						</li>
+						<li>
+							<strong>盲載壓縮檔浪費時間</strong>：抓完壓縮檔打開才發現裡面是簡體、機翻，或是 WEB-DL
+							與 BluRay 時間軸不符。
+						</li>
+						<li>
+							<strong>簡轉繁出戲或播放器亂碼</strong
+							>：一般轉換工具容易留下「軟件、視頻、質量」等大陸用語，或因 Big5 / GBK 編碼問題在
+							Apple TV Infuse、Emby、Plex 顯示成亂碼。
+						</li>
+					</ol>
+
+					<h2>二、IMDb / TMDB / 豆瓣一鍵查繁體中文字幕（開源腳本）</h2>
+					<p>
+						安裝這支約 150 行的 MIT 開源油猴腳本
+						<strong>lwlTV Subtitle Lookup</strong>，瀏覽影視資料庫頁面時就能直接帶入精確 ID 搜尋：
+					</p>
+					<div class="card">
+						<ul>
+							<li>
+								<strong>Greasy Fork 安裝頁</strong>：<a
+									href="https://greasyfork.org/zh-TW/scripts/610815"
+									>lwlTV 一鍵查繁中字幕（豆瓣 / IMDb / TMDB / Rotten Tomatoes）</a
+								>
+							</li>
+							<li>
+								<strong>GitHub 原始碼倉庫</strong>：<a
+									href="https://github.com/kirinse/lwltv-subtitle-lookup"
+									>kirinse/lwltv-subtitle-lookup</a
+								>（<code>@grant none</code> 零權限、零追蹤、不讀取 Cookie，亦不發起背景請求）
+							</li>
+						</ul>
+					</div>
+					<p>
+						當瀏覽器語言為繁體中文（<code>zh-TW</code> / <code>zh-HK</code> / <code>zh-MO</code> /
+						<code>zh-Hant</code>）時，腳本會自動導向原生繁體介面域，並以 IMDb
+						<code>tt</code> 編號、TMDB 路徑或豆瓣數字 ID 精準比對。
+					</p>
+
+					<h2>三、免登入、支援「壓縮檔線上預覽」的繁體字幕站</h2>
+					<p>
+						前往
+						<a href="https://big5.lwltv.com">lwlTV 繁體中文字幕網（big5.lwltv.com）</a>
+						後，不必註冊帳號也能直接檢索與下載（亦可切換至
+						<a href="https://www.lwltv.com">簡體主域 www.lwltv.com</a>）：
+					</p>
+					<ul>
+						<li>
+							<strong>下載前先線上展開壓縮檔</strong>：直接在網頁裡查看 ZIP / RAR / 7Z
+							內的字幕檔清單與前段對白正文，確認支援對應壓制組版本再下載。
+						</li>
+						<li>
+							<strong>支援片源檔名與 ID 精確搜尋</strong>：貼上影片檔名（如
+							<code>1080p.WEB-DL</code>）或 IMDb 編號即可快速定位。
+						</li>
+						<li>
+							<strong>按季按集整齊歸納</strong>：美劇、日劇依季數與集數整理，方便家庭劇院 NAS
+							媒體庫補齊全季字幕。
+						</li>
+					</ul>
+
+					<h2>四、純瀏覽器本機修復亂碼、台灣慣用詞與時間軸偏移</h2>
+					<p>
+						如果下載到的舊字幕需要轉碼、調整時間軸或轉換為自然台灣用語，可搭配檔案<strong>完全不上傳伺服器</strong>、在瀏覽器本機處理的
+						<a href="https://srtpad.com/zh-Hant">SrtPad 繁體線上字幕工具箱</a>：
+					</p>
+					<ul>
+						<li>
+							<a href="https://srtpad.com/zh-Hant/zh-convert">簡繁與台灣慣用詞轉換</a>：內建 OpenCC
+							與台灣常見詞彙校正，將簡體字幕自然轉換為台灣慣用繁中。
+						</li>
+						<li>
+							<a href="https://srtpad.com/zh-Hant/encoding">亂碼編碼修復</a>：自動偵測 Big5 / GBK /
+							Shift-JIS / UTF-16 並即時預覽轉成標準 UTF-8。
+						</li>
+						<li>
+							<a href="https://srtpad.com/zh-Hant/sync">時間軸同步與兩點線性校正</a
+							>：輸入片頭與片尾兩句對白的正確時間點，自動修正 23.976fps 與 25fps
+							幀率差異造成的越看越偏問題。
+						</li>
+						<li>
+							<a href="https://srtpad.com/zh-Hant/merge">中英雙語字幕合併</a
+							>：將獨立的中文字幕與英文字幕按時間軸自動對齊合併成單一雙語檔。
+						</li>
+					</ul>
+				</article>
+			</main>
+
+			<footer>
+				<p>
+					開源腳本以 MIT 授權發佈於
+					<a href="https://github.com/kirinse/lwltv-subtitle-lookup">GitHub</a> · 相關站點：<a
+						href="https://big5.lwltv.com"
+						>lwlTV 繁體版</a
+					>｜<a href="https://www.lwltv.com">lwlTV 簡體版</a>｜<a href="https://srtpad.com/zh-Hant"
+						>SrtPad 繁體</a
+					>
+				</p>
+			</footer>
+		</div>
+	</body>
+</html>
